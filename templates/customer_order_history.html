@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติคำสั่งซื้อ | VERDÉ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f5f7f1;
+            color: #294532;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #214b32;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d6e5c9;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading span {
+            color: #82977e;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #214b32;
+            margin-top: 8px;
+        }
+
+        .heading p {
+            color: #829080;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .history-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(33, 75, 50, 0.07);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .history-header h2 {
+            color: #214b32;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .order-count {
+            background: #edf3e9;
+            color: #315b3b;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-item {
+            border: 1px solid #e3eadd;
+            border-radius: 13px;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            transition: 0.2s;
+        }
+
+        .order-item:hover {
+            border-color: #9bb596;
+            box-shadow: 0 5px 18px rgba(33, 75, 50, 0.05);
+        }
+
+        .order-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .order-code {
+            color: #214b32;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .order-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #849080;
+            font-size: 13px;
+        }
+
+        .order-details span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .order-total {
+            text-align: right;
+            min-width: 130px;
+        }
+
+        .order-total small {
+            display: block;
+            color: #929d8e;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .order-total strong {
+            color: #28583b;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .btn-receipt {
+            display: inline-block;
+            background: #28583b;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-receipt:hover {
+            background: #1c3e2a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #edf3e9;
+            color: #789276;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .empty-state h3 {
+            color: #31543a;
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #929d8e;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-shop {
+            display: inline-block;
+            background: #28583b;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .btn-shop:hover {
+            background: #1c3e2a;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #648067;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #214b32;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #9aa595;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+
+            .history-card {
+                padding: 22px 16px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .order-item {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .order-total {
+                text-align: left;
+            }
+
+            .btn-receipt {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="logo">VERDÉ</a>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">หน้าแรก</a>
+        <a href="{{ url_for('cart') }}">ตะกร้าสินค้า ({{ cart_count }})</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="heading">
+        <span>MY ORDERS</span>
+        <h1>Order History</h1>
+        <p>ตรวจสอบประวัติการสั่งซื้อสินค้าของคุณ</p>
+    </div>
+
+    <div class="history-card">
+        <div class="history-header">
+            <h2>
+                <i class="fa-solid fa-receipt"></i>
+                รายการคำสั่งซื้อของฉัน
+            </h2>
+            <div class="order-count">
+                {{ orders|length }} คำสั่งซื้อ
+            </div>
+        </div>
+
+        {% if orders %}
+            <div class="order-list">
+                {% for order in orders %}
+                    <div class="order-item">
+                        <div class="order-info">
+                            <div class="order-code">
+                                รหัสคำสั่งซื้อ: {{ order.order_code }}
+                            </div>
+
+                            <div class="order-details">
+                                <span>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    {{ order.created_at.strftime('%d/%m/%Y') }}
+                                </span>
+                                <span>
+                                    <i class="fa-solid fa-box"></i>
+                                    {{ order.item_count }} รายการ
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="order-total">
+                            <small>ยอดรวมทั้งหมด</small>
+                            <strong>{{ "{:,.2f}".format(order.grand_total) }} บาท</strong>
+                        </div>
+
+                        <a href="{{ url_for('receipt', order_code=order.order_code) }}" class="btn-receipt">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            ดูใบเสร็จ
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <h3>ยังไม่มีประวัติการสั่งซื้อ</h3>
+                <p>เมื่อคุณสั่งซื้อสินค้า รายการคำสั่งซื้อจะแสดงที่หน้านี้</p>
+                <a href="{{ url_for('home') }}" class="btn-shop">
+                    <i class="fa-solid fa-leaf"></i>
+                    เลือกซื้อสินค้า
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('customer_profile') }}" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        กลับไปหน้าข้อมูลส่วนตัว
+    </a>
+</div>
+
+<footer>
+    VERDÉ · FRESH FROM FARM
+</footer>
+
+</body>
+</html>

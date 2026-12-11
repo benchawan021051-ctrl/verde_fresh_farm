@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลส่วนตัว | VERDÉ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f5f7f1;
+            color: #294532;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #214b32;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d6e5c9;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading span {
+            color: #82977e;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #214b32;
+            margin-top: 8px;
+        }
+
+        .heading p {
+            color: #829080;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .profile-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 38px;
+            box-shadow: 0 10px 35px rgba(33, 75, 50, 0.07);
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #edf3e9;
+            color: #28583b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #385641;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce5d9;
+            border-radius: 9px;
+            background: #fbfcf9;
+            color: #294532;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #557c5b;
+        }
+
+        .form-group input:disabled {
+            background: #edf1e9;
+            color: #899487;
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .hint {
+            color: #929d8e;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #edf4e9;
+            color: #315b3b;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px 18px;
+            border-radius: 9px;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-save {
+            background: #28583b;
+            color: #fff;
+        }
+
+        .btn-save:hover {
+            background: #1c3e2a;
+        }
+
+        .btn-history {
+            background: #e8f0e4;
+            color: #31543a;
+        }
+
+        .btn-history:hover {
+            background: #dce8d6;
+        }
+
+        .btn-home {
+            background: #edf2e9;
+            color: #31543a;
+        }
+
+        .btn-home:hover {
+            background: #e1eadb;
+        }
+
+        .logout {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #9a6b61;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logout:hover {
+            color: #75483e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #9aa595;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+
+            .profile-card {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="logo">VERDÉ</a>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">หน้าแรก</a>
+        <a href="{{ url_for('cart') }}">ตะกร้าสินค้า ({{ cart_count }})</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="heading">
+        <span>MY ACCOUNT</span>
+        <h1>Personal Information</h1>
+        <p>จัดการและแก้ไขข้อมูลส่วนตัวของคุณ</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('customer_profile') }}">
+            <div class="form-group">
+                <label>ชื่อผู้ใช้งาน</label>
+                <input type="text" value="{{ customer.username }}" disabled>
+                <div class="hint">ชื่อผู้ใช้งานไม่สามารถแก้ไขได้</div>
+            </div>
+
+            <div class="form-group">
+                <label for="full_name">ชื่อ-นามสกุล</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    value="{{ customer.full_name }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">เบอร์โทรศัพท์</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ customer.phone }}"
+                    pattern="[0-9]{9,10}"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="address">ที่อยู่จัดส่ง</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    required
+                >{{ customer.address }}</textarea>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-save">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+                <a href="{{ url_for('customer_order_history') }}" class="btn btn-history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    ประวัติคำสั่งซื้อ
+                </a>
+                <a href="{{ url_for('home') }}" class="btn btn-home">
+                    กลับหน้าร้าน
+                </a>
+            </div>
+        </form>
+
+        <a href="{{ url_for('customer_logout') }}" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            ออกจากระบบ
+        </a>
+    </div>
+</div>
+
+<footer>
+    VERDÉ · FRESH FROM FARM
+</footer>
+
+</body>
+</html>

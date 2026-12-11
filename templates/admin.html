@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDÉ | Overview</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background: #f5f7f3;
+            color: #26382d;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            background: #183f2c;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            padding: 0 10px 38px;
+        }
+
+        .logo h2 {
+            font-size: 27px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b7d0bc;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #91ae99;
+            margin: 0 10px 13px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #d8e5db;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2e6847;
+            color: white;
+        }
+
+        .menu a i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+            border-top: 1px solid #41634d;
+            padding-top: 18px;
+        }
+
+        .sidebar-bottom a {
+            color: #d8e5db;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 500;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: #87948a;
+            margin-top: 3px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .profile-icon {
+            width: 34px;
+            height: 34px;
+            background: #e7f1e7;
+            color: #28633e;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .profile-name {
+            color: #405348;
+        }
+
+        .logout-link {
+            color: #b34c43;
+            text-decoration: none;
+            font-size: 12px;
+            margin-left: 8px;
+            padding-left: 12px;
+            border-left: 1px solid #e8ece7;
+            transition: .2s;
+        }
+
+        .logout-link:hover {
+            color: #84352e;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #24583a, #39754c);
+            border-radius: 14px;
+            padding: 25px 30px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            color: #d9e8dc;
+            margin-top: 5px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 12px;
+            border: 1px solid #edf0eb;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .green {
+            background: #e5f2e7;
+            color: #36804b;
+        }
+
+        .blue {
+            background: #e8eff8;
+            color: #527da9;
+        }
+
+        .orange {
+            background: #fff1df;
+            color: #d48a35;
+        }
+
+        .red {
+            background: #fce9e7;
+            color: #d35b50;
+        }
+
+        .stat-info p {
+            color: #89948c;
+            font-size: 12px;
+        }
+
+        .stat-info h2 {
+            font-size: 23px;
+            font-weight: 500;
+            margin-top: 3px;
+            color: #284735;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .section {
+            background: white;
+            border: 1px solid #edf0eb;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: #929c94;
+            margin-top: 3px;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #326c47;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .add-btn:hover {
+            background: #204e32;
+        }
+
+        .history-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #326b46;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .history-link:hover,
+        .detail-link:hover {
+            color: #183f2c;
+        }
+
+        .detail-link {
+            color: #326b46;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .order-code {
+            color: #326b46;
+            font-weight: 500;
+        }
+
+        .chart-box {
+            height: 260px;
+            position: relative;
+        }
+
+        .alert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: #fff8f5;
+            border: 1px solid #f8e9e5;
+            border-radius: 9px;
+            gap: 10px;
+        }
+
+        .alert-item strong {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .alert-item small {
+            display: block;
+            font-size: 11px;
+            color: #92948d;
+            margin-top: 3px;
+        }
+
+        .out-label {
+            color: #d34c45;
+            background: #fde6e3;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .no-alert {
+            text-align: center;
+            color: #428453;
+            background: #edf7ed;
+            padding: 20px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf0ed;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f7f9f6;
+            color: #829087;
+            font-weight: 400;
+        }
+
+        td {
+            color: #405348;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .available {
+            color: #287947;
+            background: #e5f3e8;
+        }
+
+        .empty {
+            color: #c74640;
+            background: #fde9e7;
+        }
+
+        .stock-form {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stock-form input {
+            width: 75px;
+            padding: 7px;
+            border: 1px solid #dce5dc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .stock-form input:focus,
+        .modal-form input:focus {
+            border-color: #57946a;
+            box-shadow: 0 0 0 3px #e7f2e8;
+        }
+
+        .stock-form button {
+            border: 0;
+            padding: 7px 11px;
+            color: white;
+            background: #326c47;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .stock-form button:hover {
+            background: #204e32;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            border: 0;
+            padding: 8px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .edit-btn {
+            color: #326b46;
+            background: #e8f2e9;
+        }
+
+        .edit-btn:hover {
+            background: #d8e9da;
+        }
+
+        .delete-btn {
+            color: #c34c45;
+            background: #fdebea;
+        }
+
+        .delete-btn:hover {
+            background: #f9d9d6;
+        }
+
+        .top-product {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .rank {
+            width: 27px;
+            height: 27px;
+            background: #e8f2e8;
+            color: #39794b;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .top-product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .top-product-info p {
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .track {
+            width: 100%;
+            height: 7px;
+            background: #edf1ec;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #5c9b69;
+            border-radius: 10px;
+        }
+
+        .sold {
+            font-size: 12px;
+            color: #53705b;
+            white-space: nowrap;
+        }
+
+        .message {
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            background: #fff3d7;
+            color: #916b20;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .empty-text {
+            padding: 20px;
+            text-align: center;
+            color: #9aa39c;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0aaa2;
+            font-size: 11px;
+            padding: 18px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 39, 25, .55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 16px;
+            padding: 27px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .18);
+            animation: modalIn .2s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 23px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: #244a32;
+        }
+
+        .modal-subtitle {
+            font-size: 12px;
+            color: #929c94;
+            margin-top: 4px;
+        }
+
+        .modal-close {
+            width: 33px;
+            height: 33px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f4f0;
+            color: #647369;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .modal-close:hover {
+            background: #e5ece4;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #dce5dc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            color: #344b3b;
+        }
+
+        .form-group input[type="file"] {
+            background: #f8faf7;
+            cursor: pointer;
+        }
+
+        .image-note {
+            color: #929c94;
+            font-size: 11px;
+        }
+
+        .image-preview {
+            display: none;
+            width: 125px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid #e2e9e1;
+            margin-top: 5px;
+        }
+
+        .image-preview.show {
+            display: block;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        .cancel-btn,
+        .save-btn {
+            border: 0;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cancel-btn {
+            color: #68766c;
+            background: #f0f3ef;
+        }
+
+        .save-btn {
+            color: white;
+            background: #326c47;
+        }
+
+        .save-btn:hover {
+            background: #204e32;
+        }
+
+        @media(max-width: 1100px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .logo {
+                padding-bottom: 15px;
+            }
+
+            .sidebar-bottom {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+            }
+
+            .summary {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+                gap: 8px;
+            }
+
+            .stat-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .stat-info h2 {
+                font-size: 18px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .admin-profile {
+                flex-wrap: wrap;
+            }
+
+            .modal-card {
+                padding: 20px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <h2>VERDÉ</h2>
+        <p>FRESH FROM FARM</p>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="menu">
+        <a href="{{ url_for('admin') }}" class="active">
+            <i class="fa-solid fa-house"></i> OVERVIEW
+        </a>
+
+        <a href="#products">
+            <i class="fa-solid fa-leaf"></i> จัดการสินค้า
+        </a>
+
+        <a href="{{ url_for('order_history') }}">
+            <i class="fa-solid fa-receipt"></i> ประวัติการสั่งซื้อ
+        </a>
+
+        <a href="/">
+            <i class="fa-solid fa-store"></i> กลับหน้าร้าน
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="/">
+            <i class="fa-solid fa-arrow-left"></i>
+            กลับไปยังเว็บไซต์
+        </a>
+    </div>
+</aside>
+
+<main class="main" id="overview">
+
+    <header class="topbar">
+        <div>
+            <h1>Overview</h1>
+            <p>ภาพรวมระบบจัดการผักสดออนไลน์</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <span class="profile-name">
+                {{ admin_username or 'Administrator' }}
+            </span>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    <i class="fa-solid fa-circle-info"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="welcome">
+        <h2>Welcome to VERDÉ Dashboard</h2>
+        <p>ระบบจัดการสินค้าและสต๊อกผักสดจากเกษตรกรทั้ง 5 แห่ง</p>
+    </section>
+
+    <section class="summary">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <div class="stat-info">
+                <p>ยอดขายรวมทั้งหมด</p>
+                <h2>{{ "{:,.2f}".format(order_summary.total_sales) }} ฿</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="stat-info">
+                <p>คำสั่งซื้อทั้งหมด</p>
+                <h2>{{ order_summary.total_orders }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-carrot"></i>
+            </div>
+            <div class="stat-info">
+                <p>รายการผักทั้งหมด</p>
+                <h2>{{ product_summary.total_products }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <div class="stat-info">
+                <p>สต๊อกคงเหลือรวม</p>
+                <h2>{{ "{:,.0f}".format(product_summary.total_stock) }} กก.</h2>
+            </div>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h3>สรุปยอดขาย</h3>
+                    <p>ยอดขายแยกตามเดือน</p>
+                </div>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h3>แจ้งเตือนสินค้า</h3>
+                    <p>รายการสินค้าที่มีสต๊อกเป็นศูนย์</p>
+                </div>
+            </div>
+
+            <div class="alert-list">
+                {% for product in low_stock %}
+                    <div class="alert-item">
+                        <div>
+                            <strong>{{ product.name }}</strong>
+                            <small>{{ product.farm_display }}</small>
+                        </div>
+                        <span class="out-label">สินค้าหมด</span>
+                    </div>
+                {% else %}
+                    <div class="no-alert">
+                        <i class="fa-solid fa-circle-check"></i>
+                        ขณะนี้ไม่มีสินค้าหมด
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <section class="section" id="products">
+        <div class="section-heading">
+            <div>
+                <h3>จัดการสินค้าและสต๊อก</h3>
+                <p>ข้อมูลผักสดจากเกษตรกรทั้ง 5 แห่ง</p>
+            </div>
+
+            <button type="button" class="add-btn" onclick="openAddModal()">
+                <i class="fa-solid fa-plus"></i>
+                เพิ่มสินค้าใหม่
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>ชื่อผัก</th>
+                        <th>ชื่อสวนเกษตรกร</th>
+                        <th>ราคา / กก.</th>
+                        <th>สต๊อกคงเหลือ</th>
+                        <th>สถานะ</th>
+                        <th>แก้ไขสต๊อก</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.farm_display }}</td>
+                        <td>{{ "{:,.2f}".format(product.price_per_kg) }} บาท</td>
+                        <td>{{ "{:,.0f}".format(product.stock_kg) }} กก.</td>
+
+                        <td>
+                            {% if product.stock_kg > 0 %}
+                                <span class="status available">มีสินค้า</span>
+                            {% else %}
+                                <span class="status empty">สินค้าหมด</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form action="{{ url_for('update_stock') }}"
+                                  method="POST"
+                                  class="stock-form">
+
+                                <input type="hidden"
+                                       name="product_id"
+                                       value="{{ product.id }}">
+
+                                <input type="number"
+                                       name="stock_kg"
+                                       min="0"
+                                       step="1"
+                                       value="{{ product.stock_kg|int }}"
+                                       required>
+
+                                <button type="submit">บันทึก</button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <button type="button"
+                                        class="edit-btn"
+                                        data-id="{{ product.id }}"
+                                        data-name="{{ product.name|e }}"
+                                        data-farm-name="{{ product.farm_name|e }}"
+                                        data-farm-location="{{ (product.farm_location or '')|e }}"
+                                        data-price="{{ product.price_per_kg }}"
+                                        data-stock="{{ product.stock_kg|int }}"
+                                        data-image="{{ product.image or '' }}">
+                                    <i class="fa-solid fa-pen"></i>
+                                    แก้ไข
+                                </button>
+
+                                <form action="{{ url_for('delete_product', product_id=product.id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('ยืนยันการลบสินค้านี้หรือไม่?')">
+
+                                    <button type="submit" class="delete-btn">
+                                        <i class="fa-solid fa-trash"></i>
+                                        ลบ
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty-text">
+                            ยังไม่มีข้อมูลสินค้า
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h3>สินค้าขายดี</h3>
+                    <p>เรียงตามจำนวนกิโลกรัมที่ขายได้</p>
+                </div>
+            </div>
+
+            {% set max_sold = top_products|map(attribute='sold')|max if top_products else 1 %}
+            {% if max_sold == 0 %}
+                {% set max_sold = 1 %}
+            {% endif %}
+
+            {% for product in top_products %}
+                <div class="top-product">
+                    <div class="rank">{{ loop.index }}</div>
+
+                    <div class="top-product-info">
+                        <p>{{ product.name }}</p>
+                        <div class="track">
+                            <div class="fill"
+                                 style="width: {{ (product.sold / max_sold * 100)|round }}%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sold">
+                        {{ "{:,.0f}".format(product.sold) }} กก.
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-text">ยังไม่มีข้อมูลการขาย</div>
+            {% endfor %}
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h3>ข้อมูลการขาย</h3>
+                    <p>สรุปปริมาณผักที่จำหน่ายแล้ว</p>
+                </div>
+            </div>
+
+            <div style="padding: 15px 0;">
+                <p style="color:#89948c;font-size:13px;">
+                    จำนวนผักที่ขายไปทั้งหมด
+                </p>
+
+                <h2 style="font-size:30px;color:#326b46;font-weight:500;margin-top:8px;">
+                    {{ "{:,.0f}".format(order_summary.total_sold) }}
+                    <span style="font-size:15px;">กิโลกรัม</span>
+                </h2>
+
+                <p style="font-size:12px;color:#929c94;margin-top:8px;">
+                    คำนวณจากรายการสั่งซื้อทั้งหมด
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <section class="section" id="orders">
+        <div class="section-heading">
+            <div>
+                <h3>ประวัติการสั่งซื้อล่าสุด</h3>
+                <p>รายการสั่งซื้อ 10 รายการล่าสุด</p>
+            </div>
+
+            <a href="{{ url_for('order_history') }}" class="history-link">
+                ดูประวัติทั้งหมด
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>รหัสคำสั่งซื้อ</th>
+                        <th>ชื่อลูกค้า</th>
+                        <th>วันที่สั่งซื้อ</th>
+                        <th>จำนวนรายการ</th>
+                        <th>ปริมาณรวม</th>
+                        <th>ยอดรวม</th>
+                        <th>รายละเอียด</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td class="order-code">
+                            {{ order.order_code or 'รายการเก่า' }}
+                        </td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ order.total_items }} รายการ</td>
+                        <td>{{ "{:,.0f}".format(order.total_quantity) }} กก.</td>
+                        <td>{{ "{:,.2f}".format(order.grand_total) }} บาท</td>
+                        <td>
+                            {% if order.order_code %}
+                                <a href="{{ url_for('order_detail', order_code=order.order_code) }}"
+                                   class="detail-link">
+                                    <i class="fa-solid fa-eye"></i>
+                                    ดูรายละเอียด
+                                </a>
+                            {% else %}
+                                <span style="color:#a0aaa2;">รายการเก่า</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-text">
+                            ยังไม่มีรายการสั่งซื้อ
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        VERDÉ FRESH FROM FARM | ADMIN MANAGEMENT SYSTEM
+    </footer>
+
+</main>
+
+<div class="modal-overlay" id="addModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <h2 class="modal-title">เพิ่มสินค้าใหม่</h2>
+                <p class="modal-subtitle">กรอกข้อมูลผักสดที่ต้องการเพิ่มเข้าสู่ระบบ</p>
+            </div>
+
+            <button type="button" class="modal-close" onclick="closeAddModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('add_product') }}"
+              enctype="multipart/form-data"
+              class="modal-form"
+              id="addProductForm">
+
+            <div class="form-group">
+                <label for="addName">ชื่อผัก</label>
+                <input type="text" id="addName" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="addFarmName">ชื่อสวนเกษตรกร</label>
+                <input type="text" id="addFarmName" name="farm_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="addFarmLocation">ที่ตั้งสวน</label>
+                <input type="text" id="addFarmLocation" name="farm_location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="addPrice">ราคา / กิโลกรัม (บาท)</label>
+                <input type="number"
+                       id="addPrice"
+                       name="price_per_kg"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="addStock">สต๊อกเริ่มต้น (กิโลกรัม)</label>
+                <input type="number"
+                       id="addStock"
+                       name="stock_kg"
+                       min="0"
+                       step="1"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="addImage">รูปภาพสินค้า</label>
+                <input type="file"
+                       id="addImage"
+                       name="image"
+                       accept=".jpg,.jpeg,.png,.webp">
+                <span class="image-note">ไม่จำเป็นต้องเลือกรูปภาพ สามารถเว้นว่างได้</span>
+                <img id="addImagePreview" class="image-preview" alt="ตัวอย่างรูปสินค้า">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeAddModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    เพิ่มสินค้า
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <h2 class="modal-title">แก้ไขข้อมูลสินค้า</h2>
+                <p class="modal-subtitle">ปรับปรุงรายละเอียดสินค้าและสต๊อก</p>
+            </div>
+
+            <button type="button" class="modal-close" onclick="closeEditModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form method="POST"
+              id="editProductForm"
+              class="modal-form"
+              action=""
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="editName">ชื่อผัก</label>
+                <input type="text" id="editName" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editFarmName">ชื่อสวนเกษตรกร</label>
+                <input type="text" id="editFarmName" name="farm_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editFarmLocation">ที่ตั้งสวน</label>
+                <input type="text" id="editFarmLocation" name="farm_location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editPrice">ราคา / กิโลกรัม (บาท)</label>
+                <input type="number"
+                       id="editPrice"
+                       name="price_per_kg"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="editStock">สต๊อกคงเหลือ (กิโลกรัม)</label>
+                <input type="number"
+                       id="editStock"
+                       name="stock_kg"
+                       min="0"
+                       step="1"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="editImage">เปลี่ยนรูปภาพสินค้า</label>
+                <input type="file"
+                       id="editImage"
+                       name="image"
+                       accept=".jpg,.jpeg,.png,.webp">
+                <span class="image-note">หากไม่เลือกรูปใหม่ ระบบจะใช้รูปเดิม</span>
+                <img id="editImagePreview" class="image-preview" alt="ตัวอย่างรูปสินค้า">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeEditModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกการแก้ไข
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const chartLabels = {{ chart_labels | tojson }};
+    const chartData = {{ chart_data | tojson }};
+
+    const ctx = document.getElementById("salesChart");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: "ยอดขาย (บาท)",
+                data: chartData,
+                backgroundColor: "#72a77b",
+                borderRadius: 7,
+                maxBarThickness: 48
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: "#edf1ec"
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    const editProductUrl = {{ url_for('edit_product', product_id=0)|tojson }};
+
+    function openAddModal() {
+        document.getElementById("addProductForm").reset();
+        document.getElementById("addImagePreview").classList.remove("show");
+        document.getElementById("addImagePreview").removeAttribute("src");
+        document.getElementById("addModal").classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeAddModal() {
+        document.getElementById("addModal").classList.remove("show");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".edit-btn").forEach(function(button) {
+        button.addEventListener("click", function() {
+            const id = this.dataset.id;
+            const modal = document.getElementById("editModal");
+            const form = document.getElementById("editProductForm");
+            const imagePreview = document.getElementById("editImagePreview");
+
+            form.action = editProductUrl.replace(/0$/, id);
+
+            document.getElementById("editName").value = this.dataset.name;
+            document.getElementById("editFarmName").value = this.dataset.farmName;
+            document.getElementById("editFarmLocation").value = this.dataset.farmLocation;
+            document.getElementById("editPrice").value = this.dataset.price;
+            document.getElementById("editStock").value = this.dataset.stock;
+            document.getElementById("editImage").value = "";
+
+            if (this.dataset.image) {
+                imagePreview.src = "{{ url_for('static', filename='images/') }}" + encodeURIComponent(this.dataset.image);
+                imagePreview.classList.add("show");
+            } else {
+                imagePreview.removeAttribute("src");
+                imagePreview.classList.remove("show");
+            }
+
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        });
+    });
+
+    function closeEditModal() {
+        document.getElementById("editModal").classList.remove("show");
+        document.body.style.overflow = "";
+    }
+
+    function previewImage(input, previewId) {
+        const preview = document.getElementById(previewId);
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                alert("กรุณาเลือกไฟล์ JPG, JPEG, PNG หรือ WEBP");
+                input.value = "";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.classList.add("show");
+        }
+    }
+
+    document.getElementById("addImage").addEventListener("change", function() {
+        previewImage(this, "addImagePreview");
+    });
+
+    document.getElementById("editImage").addEventListener("change", function() {
+        previewImage(this, "editImagePreview");
+    });
+
+    document.getElementById("addModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeAddModal();
+        }
+    });
+
+    document.getElementById("editModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeEditModal();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeAddModal();
+            closeEditModal();
+        }
+    });
+</script>
+
+</body>
+</html>

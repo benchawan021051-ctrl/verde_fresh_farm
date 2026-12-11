@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDÉ | สมัครสมาชิก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f5f7f1;
+            color: #214b32;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(33, 75, 50, 0.08);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #8b9b8b;
+            margin-top: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 500;
+            margin-top: 28px;
+        }
+
+        .description {
+            text-align: center;
+            color: #89948a;
+            font-size: 13px;
+            margin: 7px 0 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin: 13px 0 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dfe6dc;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #477653;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 23px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #28583b;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1c3e2a;
+        }
+
+        .message {
+            background: #fff0ed;
+            color: #b34b3c;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .links {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 20px;
+            color: #7d887e;
+        }
+
+        a {
+            color: #28583b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #8b968b;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <div class="brand">VERDÉ</div>
+        <div class="subtitle">FRESH FROM FARM</div>
+
+        <h2>สมัครสมาชิก</h2>
+        <p class="description">สร้างบัญชีเพื่อสั่งซื้อผักสดจากฟาร์ม</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('customer_register') }}">
+            <label>ชื่อ - นามสกุล</label>
+            <input type="text" name="full_name" placeholder="กรอกชื่อ - นามสกุล" required>
+
+            <label>เบอร์โทรศัพท์</label>
+            <input type="tel" name="phone" placeholder="กรอกเบอร์โทรศัพท์" maxlength="10" required>
+
+            <label>ที่อยู่จัดส่ง</label>
+            <textarea name="address" placeholder="กรอกที่อยู่สำหรับจัดส่งสินค้า" required></textarea>
+
+            <label>ชื่อผู้ใช้</label>
+            <input type="text" name="username" placeholder="ตั้งชื่อผู้ใช้ อย่างน้อย 4 ตัวอักษร" minlength="4" required>
+
+            <label>รหัสผ่าน</label>
+            <input type="password" name="password" placeholder="ตั้งรหัสผ่าน อย่างน้อย 6 ตัวอักษร" minlength="6" required>
+
+            <label>ยืนยันรหัสผ่าน</label>
+            <input type="password" name="confirm_password" placeholder="กรอกรหัสผ่านอีกครั้ง" minlength="6" required>
+
+            <button type="submit" class="submit-btn">สมัครสมาชิก</button>
+        </form>
+
+        <div class="links">
+            มีบัญชีอยู่แล้ว? <a href="{{ url_for('customer_login') }}">เข้าสู่ระบบ</a>
+        </div>
+
+        <a class="back" href="{{ url_for('home') }}">กลับไปหน้าร้านค้า</a>
+    </div>
+</body>
+</html>

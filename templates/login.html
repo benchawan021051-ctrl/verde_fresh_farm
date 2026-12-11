@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDÉ | Admin Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            font-family: 'Kanit', sans-serif;
+            background: #f5f3e9;
+            color: #214b32;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 45px 40px;
+            background: #fffefa;
+            border: 1px solid #e5e8dc;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(33, 75, 50, 0.09);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            letter-spacing: 5px;
+            color: #214b32;
+        }
+
+        .logo p {
+            margin-top: 5px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #78966a;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h2 {
+            font-size: 23px;
+            font-weight: 500;
+        }
+
+        .heading p {
+            margin-top: 7px;
+            font-size: 13px;
+            font-weight: 300;
+            color: #82907c;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce2d5;
+            border-radius: 9px;
+            outline: none;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            background: #fbfcf8;
+        }
+
+        .form-group input:focus {
+            border-color: #78966a;
+            box-shadow: 0 0 0 3px rgba(120, 150, 106, 0.12);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 9px;
+            background: #214b32;
+            color: white;
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #315f40;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #f9e9e5;
+            color: #a34232;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #78966a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #214b32;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            color: #a0a998;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="logo">
+            <h1>VERDÉ</h1>
+            <p>FRESH FROM FARM</p>
+        </div>
+
+        <div class="heading">
+            <h2>Admin Login</h2>
+            <p>เข้าสู่ระบบสำหรับผู้ดูแลเว็บไซต์</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="form-group">
+                <label for="username">ชื่อผู้ใช้งาน</label>
+                <input type="text" id="username" name="username" placeholder="กรอกชื่อผู้ใช้งาน" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password" name="password" placeholder="กรอกรหัสผ่าน" required>
+            </div>
+
+            <button type="submit" class="login-button">เข้าสู่ระบบ</button>
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-link">กลับสู่หน้าร้านค้า</a>
+
+        <div class="footer">
+            VERDÉ © 2026 FRESH FROM FARM
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบเสร็จรับเงิน | VERDÉ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f5f7f1;
+            color: #334438;
+            padding: 40px 20px;
+        }
+
+        .receipt-container {
+            max-width: 760px;
+            margin: auto;
+            background: #fff;
+            padding: 55px 60px;
+            border-radius: 12px;
+            box-shadow: 0 8px 35px rgba(33, 75, 50, 0.08);
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #e5eae2;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: #214b32;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #829383;
+            margin-top: 5px;
+        }
+
+        .receipt-title {
+            text-align: center;
+            margin: 28px 0;
+        }
+
+        .receipt-title h2 {
+            font-size: 25px;
+            font-weight: 500;
+            color: #214b32;
+        }
+
+        .receipt-title p {
+            font-size: 13px;
+            color: #8a978d;
+            margin-top: 4px;
+        }
+
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #e5eae2;
+            border-bottom: 1px solid #e5eae2;
+            font-size: 14px;
+        }
+
+        .info-group p {
+            margin: 5px 0;
+            line-height: 1.7;
+        }
+
+        .info-label {
+            color: #89958c;
+        }
+
+        .info-value {
+            color: #294b35;
+            font-weight: 500;
+        }
+
+        .customer-info {
+            padding: 22px 0;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 500;
+            color: #214b32;
+            margin-bottom: 12px;
+        }
+
+        .customer-info p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #59675d;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #edf3eb;
+            color: #214b32;
+        }
+
+        th {
+            padding: 13px 10px;
+            font-weight: 500;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #edf0eb;
+            color: #56645a;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            padding: 25px 0;
+        }
+
+        .total-box {
+            width: 260px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .grand-total {
+            border-top: 1px solid #dce5da;
+            margin-top: 8px;
+            padding-top: 17px;
+            color: #214b32;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .thank-you {
+            text-align: center;
+            border-top: 1px solid #e5eae2;
+            padding-top: 25px;
+            margin-top: 10px;
+        }
+
+        .thank-you h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #214b32;
+            font-weight: 600;
+        }
+
+        .thank-you p {
+            font-size: 13px;
+            color: #8a978d;
+            margin-top: 7px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px auto 0;
+            max-width: 760px;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            border: none;
+            text-decoration: none;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .print-button {
+            background: #214b32;
+            color: #fff;
+        }
+
+        .print-button:hover {
+            background: #183a26;
+        }
+
+        .home-button {
+            background: #e6ede3;
+            color: #214b32;
+        }
+
+        .home-button:hover {
+            background: #d9e5d5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .receipt-container {
+                padding: 30px 20px;
+            }
+
+            .brand-name {
+                font-size: 32px;
+            }
+
+            .order-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            table {
+                font-size: 12px;
+                min-width: 520px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                padding: 0 10px;
+            }
+
+            .action-buttons a,
+            .action-buttons button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .receipt-container {
+                max-width: none;
+                padding: 10px;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .action-buttons {
+                display: none !important;
+            }
+
+            .table-wrapper {
+                overflow: visible;
+            }
+
+            table {
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt-container">
+
+        <div class="brand">
+            <div class="brand-name">VERDÉ</div>
+            <div class="brand-subtitle">FRESH FROM FARM</div>
+        </div>
+
+        <div class="receipt-title">
+            <h2>ใบเสร็จรับเงิน</h2>
+            <p>ORDER RECEIPT</p>
+        </div>
+
+        <div class="order-info">
+            <div class="info-group">
+                <p>
+                    <span class="info-label">เลขที่คำสั่งซื้อ :</span>
+                    <span class="info-value">{{ order.order_code }}</span>
+                </p>
+                <p>
+                    <span class="info-label">วันที่สั่งซื้อ :</span>
+                    <span class="info-value">{{ order.created_at.strftime('%d/%m/%Y') }}</span>
+                </p>
+            </div>
+
+            <div class="info-group">
+                <p>
+                    <span class="info-label">เวลา :</span>
+                    <span class="info-value">{{ order.created_at.strftime('%H:%M น.') }}</span>
+                </p>
+                <p>
+                    <span class="info-label">สถานะ :</span>
+                    <span class="info-value">สั่งซื้อสำเร็จ</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="customer-info">
+            <div class="section-heading">ข้อมูลลูกค้า</div>
+            <p>ชื่อผู้รับสินค้า : {{ order.customer_name }}</p>
+            <p>เบอร์โทรศัพท์ : {{ order.customer_phone }}</p>
+            <p>ที่อยู่จัดส่ง : {{ order.customer_address }}</p>
+        </div>
+
+        <div class="section-heading">รายละเอียดสินค้า</div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="text-center">ลำดับ</th>
+                        <th>รายการสินค้า</th>
+                        <th class="text-center">จำนวน (กก.)</th>
+                        <th class="text-right">ราคา/กก.</th>
+                        <th class="text-right">รวม</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td class="text-center">{{ loop.index }}</td>
+                        <td>{{ item.product_name }}</td>
+                        <td class="text-center">{{ item.quantity_kg }}</td>
+                        <td class="text-right">{{ "{:,.2f}".format(item.price_per_kg|float) }}</td>
+                        <td class="text-right">{{ "{:,.2f}".format(item.total_amount|float) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-row">
+                    <span>จำนวนรายการสินค้า</span>
+                    <span>{{ order_items|length }} รายการ</span>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>ยอดรวมทั้งสิ้น</span>
+                    <span>฿{{ "{:,.2f}".format(grand_total|float) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="thank-you">
+            <h3>Thank You</h3>
+            <p>ขอบคุณที่เลือกผักสดจาก VERDÉ</p>
+            <p>NATURAL · FRESH · LOCAL</p>
+        </div>
+
+    </div>
+
+    <div class="action-buttons">
+        <button class="print-button" onclick="window.print()">
+            พิมพ์ใบเสร็จ / บันทึก PDF
+        </button>
+
+        <a href="{{ url_for('home') }}" class="home-button">
+            กลับหน้าหลัก
+        </a>
+    </div>
+
+</body>
+</html>

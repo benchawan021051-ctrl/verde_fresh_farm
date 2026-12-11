@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดคำสั่งซื้อ | VERDÉ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background: #f5f7f3;
+            color: #26382d;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            background: #183f2c;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            padding: 0 10px 38px;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b7d0bc;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #91ae99;
+            margin: 0 10px 13px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #d8e5db;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2e6847;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+            border-top: 1px solid #41634d;
+            padding-top: 18px;
+        }
+
+        .sidebar-bottom a {
+            color: #d8e5db;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 500;
+        }
+
+        .topbar p {
+            color: #929c94;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .profile-icon {
+            width: 34px;
+            height: 34px;
+            background: #e7f1e7;
+            color: #28633e;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .logout-link {
+            color: #b34c43;
+            text-decoration: none;
+            font-size: 12px;
+            margin-left: 8px;
+            padding-left: 12px;
+            border-left: 1px solid #e8ece7;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            color: #929c94;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #39754c;
+            text-decoration: none;
+        }
+
+        .order-banner {
+            background: linear-gradient(110deg, #24583a, #39754c);
+            color: white;
+            padding: 28px 30px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .order-banner h2 {
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .order-banner p {
+            color: #d9e8dc;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .order-number {
+            text-align: right;
+        }
+
+        .order-number span {
+            display: block;
+            font-size: 11px;
+            color: #d9e8dc;
+            margin-bottom: 5px;
+        }
+
+        .order-number strong {
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #edf0eb;
+            border-radius: 13px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .heading-icon {
+            width: 38px;
+            height: 38px;
+            background: #e8f2e8;
+            color: #39754c;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+        }
+
+        .card-heading h3 {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .card-heading p {
+            color: #929c94;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .customer-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .info-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .info-label {
+            color: #929c94;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #344b3b;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 530px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px 11px;
+            border-bottom: 1px solid #edf0ed;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f7f9f6;
+            color: #829087;
+            font-weight: 400;
+        }
+
+        td {
+            color: #405348;
+        }
+
+        .product-name {
+            font-weight: 500;
+            color: #284735;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            color: #78877c;
+            font-size: 13px;
+            border-bottom: 1px solid #edf0ed;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            margin-top: 5px;
+        }
+
+        .summary-total span {
+            font-size: 14px;
+            color: #405348;
+        }
+
+        .summary-total strong {
+            color: #2d7044;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .payment-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #edf7ed;
+            color: #39754c;
+            border-radius: 9px;
+            padding: 13px;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        .back-button-wrap {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 2px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: #326b46;
+            color: white;
+            text-decoration: none;
+            padding: 11px 19px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .back-button:hover {
+            background: #183f2c;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0aaa2;
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        @media(max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .logo {
+                padding-bottom: 15px;
+            }
+
+            .sidebar-bottom {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .order-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-number {
+                text-align: left;
+            }
+
+            .customer-info {
+                grid-template-columns: 1fr;
+            }
+
+            .info-item.full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .back-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>VERDÉ</h2>
+        <p>FRESH FROM FARM</p>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="menu">
+        <a href="{{ url_for('admin') }}">
+            <i class="fa-solid fa-house"></i>
+            OVERVIEW
+        </a>
+
+        <a href="{{ url_for('admin') }}#products">
+            <i class="fa-solid fa-leaf"></i>
+            จัดการสินค้า
+        </a>
+
+        <a href="{{ url_for('order_history') }}" class="active">
+            <i class="fa-solid fa-receipt"></i>
+            ประวัติการสั่งซื้อ
+        </a>
+
+        <a href="/">
+            <i class="fa-solid fa-store"></i>
+            กลับหน้าร้าน
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('admin') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            กลับ Dashboard
+        </a>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>รายละเอียดคำสั่งซื้อ</h1>
+            <p>ข้อมูลลูกค้าและรายการสินค้าที่สั่งซื้อ</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <span>{{ admin_username or 'Administrator' }}</span>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="{{ url_for('admin') }}">Overview</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="{{ url_for('order_history') }}">ประวัติการสั่งซื้อ</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>รายละเอียดคำสั่งซื้อ</span>
+    </div>
+
+    <section class="order-banner">
+        <div>
+            <h2>
+                <i class="fa-solid fa-circle-check"></i>
+                รายละเอียดคำสั่งซื้อ
+            </h2>
+            <p>ตรวจสอบข้อมูลและรายการสินค้าของลูกค้า</p>
+        </div>
+
+        <div class="order-number">
+            <span>ORDER NUMBER</span>
+            <strong>{{ order.order_code }}</strong>
+        </div>
+    </section>
+
+    <div class="content-grid">
+
+        <div>
+
+            <section class="card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h3>ข้อมูลลูกค้า</h3>
+                        <p>ข้อมูลสำหรับจัดส่งสินค้า</p>
+                    </div>
+                </div>
+
+                <div class="customer-info">
+                    <div class="info-item">
+                        <div class="info-label">ชื่อลูกค้า</div>
+                        <div class="info-value">{{ order.customer_name }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">เบอร์โทรศัพท์</div>
+                        <div class="info-value">{{ order.customer_phone }}</div>
+                    </div>
+
+                    <div class="info-item full">
+                        <div class="info-label">ที่อยู่จัดส่ง</div>
+                        <div class="info-value">{{ order.customer_address }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">วันที่สั่งซื้อ</div>
+                        <div class="info-value">
+                            {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <div>
+                        <h3>รายการสินค้าที่สั่งซื้อ</h3>
+                        <p>รายละเอียดผักสดในคำสั่งซื้อนี้</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ลำดับ</th>
+                                <th>ชื่อผัก</th>
+                                <th>จำนวน</th>
+                                <th>ราคา / กก.</th>
+                                <th>รวม</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td class="product-name">{{ item.product_name }}</td>
+                                <td>{{ "{:,.2f}".format(item.quantity_kg) }} กก.</td>
+                                <td>{{ "{:,.2f}".format(item.price_per_kg) }} บาท</td>
+                                <td>{{ "{:,.2f}".format(item.total_amount) }} บาท</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="back-button-wrap">
+                <a href="{{ url_for('order_history') }}" class="back-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    กลับไปประวัติการสั่งซื้อ
+                </a>
+            </div>
+
+        </div>
+
+        <div>
+
+            <section class="card">
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <div>
+                        <h3>สรุปคำสั่งซื้อ</h3>
+                        <p>ยอดรวมสินค้าทั้งหมด</p>
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <span>จำนวนรายการสินค้า</span>
+                    <strong>{{ order_items|length }} รายการ</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>ปริมาณสินค้ารวม</span>
+                    <strong>
+                        {{ "{:,.2f}".format(order_items|sum(attribute='quantity_kg')) }} กก.
+                    </strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>ยอดรวมสุทธิ</span>
+                    <strong>{{ "{:,.2f}".format(grand_total) }} ฿</strong>
+                </div>
+
+                <div class="payment-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>ข้อมูลยอดรวมคำนวณจากรายการสินค้าทั้งหมดในคำสั่งซื้อนี้</span>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        VERDÉ FRESH FROM FARM | ADMIN MANAGEMENT SYSTEM
+    </footer>
+
+</main>
+
+</body>
+</html>

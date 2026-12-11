@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDÉ | Fresh From Farm</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Kanit', sans-serif; color: #303d32; background: #fff; }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+
+        .top-info {
+            background: #214b32;
+            color: #fff;
+            padding: 9px 0;
+            font-size: 12px;
+        }
+
+        .top-info .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #edf0e9;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #28583b;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #929b8d;
+            font-weight: 400;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 13px;
+        }
+
+        .nav-links a { transition: .2s; }
+        .nav-links a:hover { color: #67966a; }
+
+        .cart-link {
+            background: #edf4eb;
+            color: #28583b !important;
+            padding: 11px 17px;
+            border-radius: 3px;
+        }
+
+        .cart-link span {
+            display: inline-grid;
+            place-items: center;
+            min-width: 20px;
+            height: 20px;
+            margin-left: 4px;
+            padding: 0 5px;
+            background: #28583b;
+            color: white;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .admin-link {
+            background: #214b32;
+            color: #fff !important;
+            padding: 11px 16px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .admin-link:hover {
+            background: #1c3e2a;
+            color: #fff !important;
+        }
+
+        .hero {
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(10,25,17,.58) 0%,
+                    rgba(10,25,17,.30) 43%,
+                    rgba(10,25,17,.02) 100%
+                ),
+                url("{{ url_for('static', filename='images/background.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 650px;
+            padding: 75px 0;
+        }
+
+        .hero-small {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #e0edda;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', 'Kanit', serif;
+            font-size: clamp(42px, 5vw, 68px);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span { color: #c5dfad; }
+
+        .hero p {
+            max-width: 480px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #f0f3ed;
+            font-weight: 300;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 32px;
+            background: #fff;
+            color: #28583b;
+            padding: 14px 28px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .hero-button:hover { background: #dcebd8; }
+
+        .intro {
+            text-align: center;
+            padding: 75px 15px 65px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #739875;
+            margin-bottom: 13px;
+        }
+
+        .intro h2,
+        .section-title h2 {
+            font-size: 31px;
+            font-weight: 500;
+            color: #294d34;
+        }
+
+        .intro p {
+            max-width: 680px;
+            margin: 16px auto 0;
+            font-size: 14px;
+            color: #849087;
+            line-height: 2;
+        }
+
+        .features {
+            background: #f5f7f1;
+            padding: 35px 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #e3eddf;
+            color: #4c7950;
+            border-radius: 50%;
+            font-size: 19px;
+        }
+
+        .feature h3 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .feature p {
+            font-size: 11px;
+            color: #8b958b;
+            margin-top: 3px;
+        }
+
+        .products-section {
+            padding: 85px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-title p {
+            font-size: 13px;
+            color: #89948b;
+            margin-top: 9px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            border: 1px solid #e9eee7;
+            background: #fff;
+            transition: .3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(35,70,43,.09);
+        }
+
+        .product-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: #f2f5ef;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-status {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 6px 13px;
+            border-radius: 2px;
+            font-size: 11px;
+            background: #e5f2e4;
+            color: #397847;
+        }
+
+        .product-status.sold-out {
+            background: #fce5e3;
+            color: #c3423b;
+        }
+
+        .product-info { padding: 21px; }
+
+        .farm-name {
+            font-size: 11px;
+            color: #89978b;
+            margin-bottom: 7px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+            font-weight: 500;
+            color: #2c4733;
+        }
+
+        .product-price {
+            margin-top: 12px;
+            color: #386b42;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .product-price small {
+            font-size: 11px;
+            color: #8a948a;
+            font-weight: 300;
+        }
+
+        .stock-info {
+            font-size: 12px;
+            color: #8b958b;
+            padding: 12px 0;
+            border-top: 1px solid #eff1ec;
+            margin-top: 15px;
+        }
+
+        .stock-info strong {
+            color: #466e4b;
+            font-weight: 500;
+        }
+
+        .stock-info .zero { color: #c84b45; }
+
+        .order-box {
+            background: #f6f8f3;
+            padding: 17px;
+            margin-top: 8px;
+        }
+
+        .order-box label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #526354;
+        }
+
+        .order-input input {
+            width: 100%;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #dce5d9;
+            background: #fff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .order-input input:focus { border-color: #719675; }
+
+        .order-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .order-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px 8px;
+            border: none;
+            background: #2c603d;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .order-button:hover { background: #1c482b; }
+
+        .buy-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px 8px;
+            border: 1px solid #28583b;
+            background: #fff;
+            color: #28583b;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .buy-button:hover {
+            background: #28583b;
+            color: #fff;
+        }
+
+        .order-button:disabled {
+            background: #b9c0b9;
+            cursor: not-allowed;
+        }
+
+        .messages {
+            max-width: 1200px;
+            width: 90%;
+            margin: 25px auto 0;
+        }
+
+        .message {
+            background: #fff4d8;
+            border-left: 4px solid #d7a63c;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #866a2a;
+        }
+
+        .farm-section {
+            background: #f5f7f1;
+            padding: 75px 0;
+        }
+
+        .farm-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .farm-card {
+            text-align: center;
+            background: #fff;
+            padding: 25px 12px;
+            border: 1px solid #e9eee7;
+        }
+
+        .farm-card i {
+            color: #6d986e;
+            font-size: 25px;
+            margin-bottom: 13px;
+        }
+
+        .farm-card h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .farm-card p {
+            font-size: 11px;
+            color: #929b91;
+            margin-top: 5px;
+        }
+
+        .how-section { padding: 80px 0; }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 17px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #7da17b;
+            color: #527e55;
+            border-radius: 50%;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 7px;
+        }
+
+        .step p {
+            font-size: 12px;
+            color: #89938a;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #1c3e2a;
+            color: #fff;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 29px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .footer-grid p {
+            color: #c0d0c1;
+            font-size: 12px;
+            line-height: 2;
+            margin-top: 12px;
+        }
+
+        .footer-grid h3 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #46634b;
+            padding-top: 20px;
+            font-size: 11px;
+            color: #b3c5b5;
+        }
+
+        @media(max-width: 900px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .farm-grid { grid-template-columns: repeat(3, 1fr); }
+            .feature-grid { grid-template-columns: 1fr; gap: 5px; }
+        }
+
+        @media(max-width: 600px) {
+            .top-info .container {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .top-info .right-info { display: none; }
+
+            .navbar {
+                height: auto;
+                padding: 15px 0;
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 15px;
+                font-size: 11px;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+
+            .cart-link,
+            .admin-link { padding: 8px 12px; }
+
+            .hero {
+                min-height: 440px;
+                background-position: 65% center;
+            }
+
+            .hero-content { padding: 55px 0; }
+            .hero h1 { font-size: 43px; }
+            .intro { padding: 55px 15px; }
+
+            .intro h2,
+            .section-title h2 { font-size: 25px; }
+
+            .products-section,
+            .farm-section,
+            .how-section { padding: 55px 0; }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .product-image { height: 230px; }
+            .farm-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: 1fr; gap: 5px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-info">
+        <div class="container">
+            <div>
+                <i class="fa-solid fa-leaf"></i>
+                ผักสดจากเกษตรกร ส่งตรงถึงคุณ
+            </div>
+            <div class="right-info">
+                FRESH FROM FARM · FRESH EVERY DAY
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="{{ url_for('home') }}" class="logo">
+                VERDÉ
+                <span>FRESH FROM FARM</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">หน้าแรก</a>
+                <a href="#products">สินค้าของเรา</a>
+                <a href="#farms">แหล่งเกษตรกร</a>
+                <a href="#how">วิธีการสั่งซื้อ</a>
+
+                {% if session.get('customer_id') %}
+                    <a href="{{ url_for('customer_profile') }}">
+                        <i class="fa-regular fa-user"></i>
+                        {{ session.get('customer_name') }}
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('customer_login') }}">
+                        <i class="fa-regular fa-user"></i>
+                        เข้าสู่ระบบ
+                    </a>
+                    <a href="{{ url_for('customer_register') }}">
+                        สมัครสมาชิก
+                    </a>
+                {% endif %}
+
+                <a href="{{ url_for('cart') }}" class="cart-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    ตะกร้าสินค้า
+                    <span>{{ cart_count|default(0) }}</span>
+                </a>
+
+                <a href="{{ url_for('login') }}" class="admin-link">
+                    <i class="fa-solid fa-lock"></i>
+                    เข้าสู่ระบบหลังบ้าน
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-small">NATURAL · FRESH · LOCAL</div>
+                <h1>
+                    Fresh From<br>
+                    <span>Farm to Table</span>
+                </h1>
+                <p>
+                    คัดสรรผักสดคุณภาพจากเกษตรกรโดยตรง
+                    ส่งต่อความสดใหม่จากสวนถึงมือคุณ
+                    เพราะเราเชื่อว่าอาหารที่ดีเริ่มต้นจากวัตถุดิบที่ดี
+                </p>
+                <a href="#products" class="hero-button">
+                    เลือกซื้อผักสด
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro">
+        <div class="eyebrow">WELCOME TO VERDÉ</div>
+        <h2>ความสดใหม่ เริ่มต้นจากแหล่งปลูก</h2>
+        <p>
+            VERDÉ รวบรวมผักสดจากเกษตรกร 5 แห่ง
+            เพื่อให้คุณเลือกซื้อวัตถุดิบคุณภาพดี
+            พร้อมตรวจสอบราคาและจำนวนสินค้าคงเหลือได้ก่อนสั่งซื้อ
+        </p>
+    </section>
+
+    <section class="features">
+        <div class="container feature-grid">
+            <div class="feature">
+                <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div>
+                    <h3>จากเกษตรกรโดยตรง</h3>
+                    <p>เลือกซื้อจากแหล่งผลิตทั้ง 5 สวน</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+                <div>
+                    <h3>ราคาชัดเจน</h3>
+                    <p>แสดงราคาต่อกิโลกรัมทุกสินค้า</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon"><i class="fa-solid fa-box-open"></i></div>
+                <div>
+                    <h3>ตรวจสอบสต๊อกได้</h3>
+                    <p>แสดงจำนวนสินค้าคงเหลือแบบปัจจุบัน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="messages">
+                {% for category, message in messages %}
+                    <div class="message">
+                        <i class="fa-solid fa-circle-info"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-title">
+                <div class="eyebrow">OUR FRESH PRODUCTS</div>
+                <h2>เลือกผักสดที่คุณต้องการ</h2>
+                <p>ผักคุณภาพจากสวนเกษตรกร พร้อมราคาที่ชัดเจน</p>
+            </div>
+
+            <div class="product-grid">
+                {% for product in products %}
+                <article class="product-card">
+
+                    <div class="product-image">
+                        {% if product.image %}
+                            <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}" loading="lazy">
+                        {% endif %}
+
+                        {% if product.stock_kg > 0 %}
+                            <span class="product-status">
+                                <i class="fa-solid fa-circle-check"></i>
+                                มีสินค้า
+                            </span>
+                        {% else %}
+                            <span class="product-status sold-out">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                สินค้าหมด
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-info">
+                        <div class="farm-name">
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ product.farm_name }}
+                        </div>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <div class="product-price">
+                            {{ "{:,.2f}".format(product.price_per_kg) }}
+                            <small>บาท / กิโลกรัม</small>
+                        </div>
+
+                        <div class="stock-info">
+                            จำนวนคงเหลือ:
+                            {% if product.stock_kg > 0 %}
+                                <strong>{{ "{:,.0f}".format(product.stock_kg) }} กิโลกรัม</strong>
+                            {% else %}
+                                <strong class="zero">สินค้าหมด</strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="order-box">
+                            {% if product.stock_kg > 0 %}
+                                <form action="{{ url_for('add_to_cart') }}" method="POST">
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                                    <label>จำนวนที่ต้องการ (กิโลกรัม)</label>
+
+                                    <div class="order-input">
+                                        <input
+                                            type="number"
+                                            name="quantity_kg"
+                                            min="1"
+                                            max="{{ product.stock_kg|int }}"
+                                            step="1"
+                                            placeholder="ระบุจำนวน"
+                                            required
+                                        >
+                                    </div>
+
+                                    <div class="order-actions">
+                                        <button type="submit" name="action" value="add" class="order-button">
+                                            <i class="fa-solid fa-cart-plus"></i>
+                                            เพิ่มลงตะกร้า
+                                        </button>
+
+                                        <button type="submit" name="action" value="buy" class="buy-button">
+                                            <i class="fa-solid fa-bag-shopping"></i>
+                                            ซื้อสินค้า
+                                        </button>
+                                    </div>
+                                </form>
+                            {% else %}
+                                <button class="order-button" disabled>
+                                    สินค้าหมดชั่วคราว
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% else %}
+                    <div style="grid-column:1/-1;text-align:center;padding:40px;color:#89948b;">
+                        ยังไม่มีข้อมูลสินค้า
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="farm-section" id="farms">
+        <div class="container">
+            <div class="section-title">
+                <div class="eyebrow">OUR FARM PARTNERS</div>
+                <h2>แหล่งเกษตรกรของเรา</h2>
+                <p>ผักสดจาก 5 แหล่งผลิตที่ร่วมเป็นส่วนหนึ่งของ VERDÉ</p>
+            </div>
+
+            <div class="farm-grid">
+                <div class="farm-card">
+                    <i class="fa-solid fa-house"></i>
+                    <h3>สวนลุงสมชาย</h3>
+                    <p>เชียงใหม่</p>
+                </div>
+                <div class="farm-card">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>ไร่ป้าศรี</h3>
+                    <p>นครปฐม</p>
+                </div>
+                <div class="farm-card">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h3>ฟาร์มออร์แกนิก</h3>
+                    <p>ราชบุรี</p>
+                </div>
+                <div class="farm-card">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                    <h3>สวนเกษตรพอเพียง</h3>
+                    <p>เพชรบูรณ์</p>
+                </div>
+                <div class="farm-card">
+                    <i class="fa-solid fa-tractor"></i>
+                    <h3>วิสาหกิจชุมชน</h3>
+                    <p>สิงห์บุรี</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section" id="how">
+        <div class="container">
+            <div class="section-title">
+                <div class="eyebrow">HOW TO ORDER</div>
+                <h2>สั่งซื้อได้ง่าย ๆ ใน 3 ขั้นตอน</h2>
+                <p>เลือกผักที่ต้องการและสั่งซื้อผ่านเว็บไซต์ได้สะดวก</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>เลือกผักที่ต้องการ</h3>
+                    <p>เลือกชนิดผักและสวนเกษตรกรที่ต้องการซื้อ</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>เพิ่มสินค้าลงตะกร้า</h3>
+                    <p>เลือกจำนวนสินค้าและตรวจสอบรายการในตะกร้า</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>ยืนยันการสั่งซื้อ</h3>
+                    <p>กรอกข้อมูลลูกค้า ตรวจสอบยอดรวม และยืนยันคำสั่งซื้อ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">VERDÉ</div>
+                    <p>
+                        FRESH FROM FARM<br>
+                        คัดสรรผักสดจากเกษตรกรโดยตรง
+                        เพื่อส่งต่อวัตถุดิบคุณภาพถึงมือคุณ
+                    </p>
+                </div>
+
+                <div>
+                    <h3>เมนูเว็บไซต์</h3>
+                    <p>
+                        <a href="{{ url_for('home') }}">หน้าแรก</a><br>
+                        <a href="#products">สินค้าของเรา</a><br>
+                        <a href="#farms">แหล่งเกษตรกร</a><br>
+                        <a href="#how">วิธีการสั่งซื้อ</a>
+                    </p>
+                </div>
+
+                <div>
+                    <h3>VERDÉ FRESH FROM FARM</h3>
+                    <p>
+                        ผักสดคุณภาพจากเกษตรกร 5 แห่ง<br>
+                        เลือกซื้อได้ตามจำนวนสต๊อกที่มี
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 VERDÉ FRESH FROM FARM. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

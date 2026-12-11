@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า | VERDÉ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f7f8f4;
+            color: #303d32;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e8ece4;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #28583b;
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-family: 'Kanit', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #929b8d;
+            text-align: center;
+        }
+
+        nav a {
+            margin-left: 25px;
+            font-size: 14px;
+            color: #42513f;
+        }
+
+        nav a:hover {
+            color: #67966a;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 55px 15px 35px;
+        }
+
+        .page-title p {
+            color: #819078;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #315b3b;
+            margin-top: 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto 80px;
+        }
+
+        .flash {
+            background: #fff4d8;
+            color: #866a2a;
+            padding: 13px 18px;
+            border-left: 4px solid #d7a63c;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .cart-box, .checkout-box {
+            background: #fff;
+            border: 1px solid #e8ece4;
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            font-weight: 500;
+            color: #315b3b;
+            margin-bottom: 22px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr 170px 150px 100px;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #edf0e9;
+        }
+
+        .product-name {
+            font-size: 17px;
+            font-weight: 500;
+            color: #2c4733;
+        }
+
+        .farm-name {
+            color: #8a9584;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .price {
+            color: #64735d;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .quantity-form {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        input, textarea, button {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .quantity-form input {
+            width: 80px;
+            padding: 9px;
+            border: 1px solid #dce3d7;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .update-btn {
+            background: #eaf1e6;
+            color: #315b3b;
+            padding: 9px 12px;
+        }
+
+        .remove-btn {
+            background: transparent;
+            color: #b65e50;
+            font-size: 13px;
+            padding: 8px;
+        }
+
+        .item-total {
+            font-weight: 600;
+            color: #315b3b;
+            text-align: right;
+        }
+
+        .warning {
+            grid-column: 1 / -1;
+            background: #fff5d9;
+            color: #8a641c;
+            border-radius: 6px;
+            padding: 11px 13px;
+            font-size: 13px;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 23px;
+            font-size: 17px;
+        }
+
+        .grand-total {
+            color: #315b3b;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .back-shopping-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: #edf2e9;
+            color: #315b3b;
+            padding: 14px 25px;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .back-shopping-btn:hover {
+            background: #dce8d8;
+        }
+
+        .checkout-start {
+            text-align: right;
+        }
+
+        .buy-btn {
+            background: #28583b;
+            color: #fff;
+            padding: 14px 28px;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .buy-btn:hover {
+            background: #1c482b;
+        }
+
+        .buy-btn:disabled {
+            background: #b9c0b9;
+            cursor: not-allowed;
+        }
+
+        .checkout-box {
+            display: none;
+        }
+
+        .checkout-box.show {
+            display: block;
+        }
+
+        .customer-info {
+            background: #f7f9f4;
+            border: 1px solid #e6ece2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .customer-info p {
+            font-size: 14px;
+            color: #52634d;
+            margin-bottom: 12px;
+        }
+
+        .customer-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .customer-info strong {
+            color: #315b3b;
+            display: inline-block;
+            min-width: 115px;
+        }
+
+        .form-note {
+            color: #899482;
+            font-size: 12px;
+            margin: 18px 0;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 14px;
+            background: #28583b;
+            color: white;
+            font-size: 16px;
+            transition: .2s;
+        }
+
+        .confirm-btn:hover {
+            background: #1c482b;
+        }
+
+        .cancel-btn {
+            background: #edf0e9;
+            color: #52634d;
+            padding: 12px 20px;
+            margin-top: 12px;
+        }
+
+        .login-notice {
+            background: #f7f9f4;
+            border: 1px solid #e6ece2;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .login-notice i {
+            font-size: 30px;
+            color: #71936a;
+            margin-bottom: 12px;
+        }
+
+        .login-notice h3 {
+            color: #315b3b;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .login-notice p {
+            color: #899482;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .login-btn, .register-btn {
+            display: inline-block;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin: 4px;
+        }
+
+        .login-btn {
+            background: #28583b;
+            color: white;
+        }
+
+        .register-btn {
+            background: #edf2e9;
+            color: #315b3b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 15px;
+            color: #84917d;
+        }
+
+        .empty i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #a8b79e;
+        }
+
+        .empty h2 {
+            color: #315b3b;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 25px;
+            border-radius: 5px;
+            background: #315b3b;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #899482;
+            font-size: 12px;
+            background: #fff;
+            border-top: 1px solid #e8ece4;
+        }
+
+        @media(max-width: 760px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .cart-box, .checkout-box {
+                padding: 18px;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .item-total {
+                text-align: left;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-shopping-btn,
+            .buy-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .checkout-start {
+                text-align: center;
+            }
+
+            .customer-info strong {
+                display: block;
+                margin-bottom: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{{ url_for('home') }}" class="logo">
+        VERDÉ
+        <span>FRESH FROM FARM</span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('home') }}">หน้าแรก</a>
+        <a href="{{ url_for('cart') }}">
+            <i class="fa-solid fa-cart-shopping"></i> ตะกร้าสินค้า
+        </a>
+        {% if customer %}
+            <a href="{{ url_for('customer_logout') }}">ออกจากระบบ</a>
+        {% else %}
+            <a href="{{ url_for('customer_login') }}">เข้าสู่ระบบ</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="page-title">
+    <p>YOUR SHOPPING BASKET</p>
+    <h1>ตะกร้าสินค้า</h1>
+</section>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">
+                    <i class="fa-solid fa-circle-info"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if cart_items %}
+
+        {% set stock_issues = cart_items|selectattr('enough_stock', 'equalto', false)|list %}
+
+        <section class="cart-box">
+
+            <h2 class="section-title">รายการสินค้าของคุณ</h2>
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div>
+                        <div class="product-name">{{ item.name }}</div>
+                        <div class="farm-name">{{ item.farm_name }}</div>
+                        <div class="price">
+                            {{ "{:,.2f}".format(item.price_per_kg) }} บาท / กก.
+                        </div>
+                    </div>
+
+                    <form class="quantity-form" action="{{ url_for('update_cart') }}" method="POST">
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <input type="number" name="quantity_kg" min="1" step="1" value="{{ item.cart_quantity|int }}" required>
+                        <button type="submit" class="update-btn">แก้ไข</button>
+                    </form>
+
+                    <div class="item-total">
+                        {{ "{:,.2f}".format(item.cart_total) }} บาท
+                    </div>
+
+                    <form action="{{ url_for('remove_from_cart') }}" method="POST">
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <button type="submit" class="remove-btn">
+                            <i class="fa-regular fa-trash-can"></i> ลบสินค้า
+                        </button>
+                    </form>
+
+                    {% if not item.enough_stock %}
+                        <div class="warning">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            สินค้ามีไม่เพียงพอ ขณะนี้เหลือ {{ "{:,.0f}".format(item.stock_kg) }} กก.
+                            กรุณาแก้ไขจำนวนก่อนสั่งซื้อ
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="summary">
+                <span>ยอดรวมทั้งหมด</span>
+                <span class="grand-total">
+                    {{ "{:,.2f}".format(grand_total) }} บาท
+                </span>
+            </div>
+
+            <div class="cart-actions">
+
+                <a href="{{ url_for('home') }}#products" class="back-shopping-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    เลือกซื้อสินค้าเพิ่มเติม
+                </a>
+
+                <div class="checkout-start">
+                    {% if stock_issues|length == 0 %}
+                        {% if customer %}
+                            <button type="button" class="buy-btn" onclick="showCheckout()">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                ดำเนินการสั่งซื้อ
+                            </button>
+                        {% else %}
+                            <a href="{{ url_for('customer_login') }}" class="login-btn">
+                                <i class="fa-solid fa-user"></i>
+                                เข้าสู่ระบบเพื่อสั่งซื้อ
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <button type="button" class="buy-btn" disabled>
+                            สินค้าไม่เพียงพอ
+                        </button>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </section>
+
+        {% if customer %}
+            <section class="checkout-box" id="checkoutForm">
+
+                <h2 class="section-title">
+                    <i class="fa-solid fa-location-dot"></i>
+                    ข้อมูลสำหรับจัดส่งสินค้า
+                </h2>
+
+                <div class="customer-info">
+                    <p><strong>ชื่อ - นามสกุล</strong> {{ customer.full_name }}</p>
+                    <p><strong>เบอร์โทรศัพท์</strong> {{ customer.phone }}</p>
+                    <p><strong>ที่อยู่จัดส่ง</strong> {{ customer.address }}</p>
+                </div>
+
+                <p class="form-note">
+                    ระบบใช้ข้อมูลจัดส่งจากบัญชีสมาชิกของคุณ หากต้องการแก้ไข กรุณาตรวจสอบข้อมูลบัญชี
+                </p>
+
+                <form action="{{ url_for('checkout') }}" method="POST">
+                    <button type="submit" class="confirm-btn">
+                        <i class="fa-solid fa-check-circle"></i>
+                        ยืนยันคำสั่งซื้อ
+                    </button>
+
+                    <button type="button" class="cancel-btn" onclick="hideCheckout()">
+                        ย้อนกลับ
+                    </button>
+                </form>
+
+            </section>
+        {% else %}
+            <section class="login-notice">
+                <i class="fa-solid fa-user-lock"></i>
+                <h3>เข้าสู่ระบบก่อนสั่งซื้อสินค้า</h3>
+                <p>กรุณาเข้าสู่ระบบสมาชิกเพื่อดำเนินการสั่งซื้อและจัดส่งสินค้า</p>
+                <a href="{{ url_for('customer_login') }}" class="login-btn">เข้าสู่ระบบ</a>
+                <a href="{{ url_for('customer_register') }}" class="register-btn">สมัครสมาชิก</a>
+            </section>
+        {% endif %}
+
+    {% else %}
+
+        <section class="cart-box empty">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <h2>ยังไม่มีสินค้าในตะกร้า</h2>
+            <p>เลือกผักสดที่ต้องการ แล้วเพิ่มลงในตะกร้าได้เลย</p>
+            <a href="{{ url_for('home') }}" class="back-btn">
+                เลือกซื้อสินค้า
+            </a>
+        </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    VERDÉ FRESH FROM FARM | ผักสดคุณภาพจากเกษตรกร
+</footer>
+
+<script>
+    function showCheckout() {
+        const form = document.getElementById("checkoutForm");
+        if (form) {
+            form.classList.add("show");
+            form.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    function hideCheckout() {
+        const form = document.getElementById("checkoutForm");
+        if (form) {
+            form.classList.remove("show");
+        }
+    }
+</script>
+
+</body>
+</html>
